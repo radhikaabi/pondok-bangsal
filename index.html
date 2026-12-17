@@ -246,6 +246,10 @@
       animation: syncSpin 0.9s linear infinite;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     .sync-err {
       margin-bottom: 12px;
       padding: 10px 13px;
@@ -255,10 +259,18 @@
       color: #fecdd3;
       font-size: 0.82rem;
       font-weight: 500;
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+    }
+
+    .sync-err.is-visible {
+      display: flex;
+    }
+
+    .sync-err:empty {
+      display: none !important;
     }
 
     .sync-err button {
@@ -1266,9 +1278,13 @@
       if (errBox) {
         if (mode === "local" && lastSyncError && showErrDetail) {
           errBox.hidden = false;
+          errBox.classList.add("is-visible");
+          errBox.style.display = "flex";
           errBox.innerHTML = `<span>Mode Lokal: ${esc(lastSyncError)}</span><button type="button" data-a="syncCloud">Coba lagi</button>`;
         } else {
           errBox.hidden = true;
+          errBox.classList.remove("is-visible");
+          errBox.style.display = "none";
           errBox.innerHTML = "";
         }
       }
