@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b14" />
+  <title>Santri & Nilai — Edisi Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #060911;
+      --bg-elev: #0d1322;
+      --card: rgba(17, 24, 39, 0.72);
+      --card-solid: #111827;
+      --card2: rgba(255, 255, 255, 0.055);
+      --card2-hover: rgba(255, 255, 255, 0.09);
+      --line: rgba(255, 255, 255, 0.085);
+      --line-strong: rgba(226, 192, 116, 0.25);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #e2c074;
+      --gold-soft: rgba(226, 192, 116, 0.14);
+      --blue: #60a5fa;
+      --green: #4ade80;
+      --green-soft: rgba(74, 222, 128, 0.14);
+      --yellow: #facc15;
+      --red: #fb7185;
+      --red-soft: rgba(251, 113, 133, 0.14);
+      --orange: #f59e0b;
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =====================================================
+       BACKGROUND ELEGAN & PREMIUM (Obsidian + Champagne Gold + Emerald Mesh)
+       ===================================================== */
+    .luxury-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 85% 55% at 15% -10%, rgba(226, 192, 116, 0.14) 0%, rgba(226, 192, 116, 0.03) 45%, transparent 72%),
+        radial-gradient(ellipse 75% 50% at 92% 8%, rgba(16, 185, 129, 0.13) 0%, rgba(16, 185, 129, 0.02) 50%, transparent 75%),
+        radial-gradient(ellipse 80% 60% at 50% 108%, rgba(59, 130, 246, 0.12) 0%, rgba(30, 58, 138, 0.04) 52%, transparent 80%),
+        linear-gradient(180deg, #060911 0%, #090e1a 48%, #070b14 100%);
+    }
+
+    /* Kisi geometris halus berkelas */
+    .luxury-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.28;
+      background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(226,192,116,0.14)' stroke-width='0.6'%3E%3Cpath d='M32 0L64 32L32 64L0 32Z'/%3E%3Ccircle cx='32' cy='32' r='9'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 90% 80% at 50% 25%, #000 10%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 25%, #000 10%, transparent 85%);
+    }
+
+    /* Garis kilau tipis di bagian atas */
+    .luxury-bg::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(560px, 92vw);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(226, 192, 116, 0.55), transparent);
+    }
+
+    main {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: calc(20px + env(safe-area-inset-top, 0px)) 16px calc(122px + env(safe-area-inset-bottom, 0px));
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    input, select, textarea {
+      font: inherit;
+      color: var(--text);
+      background: rgba(9, 13, 24, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 12px 14px;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(226, 192, 116, 0.55);
+      box-shadow: 0 0 0 3px rgba(226, 192, 116, 0.12);
+      background: rgba(12, 18, 32, 0.92);
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    a {
+      color: var(--gold);
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 24px;
+      margin-bottom: 2px;
+    }
+
+    /* Bar Status Sinkronisasi Supabase */
+    .sync-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .sync-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(15, 22, 38, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex: none;
+    }
+
+    .sync-pill.is-synced {
+      border-color: rgba(74, 222, 128, 0.3);
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.08);
+    }
+
+    .sync-pill.is-synced .sync-dot {
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.65);
+    }
+
+    .sync-pill.is-syncing {
+      border-color: rgba(226, 192, 116, 0.35);
+      color: var(--gold);
+      background: rgba(226, 192, 116, 0.09);
+    }
+
+    .sync-pill.is-syncing .sync-dot {
+      background: var(--gold);
+      animation: syncPulse 1.1s ease-in-out infinite;
+    }
+
+    .sync-pill.is-local {
+      border-color: rgba(251, 113, 133, 0.3);
+      color: #fda4af;
+      background: rgba(251, 113, 133, 0.09);
+    }
+
+    .sync-pill.is-local .sync-dot {
+      background: var(--red);
+    }
+
+    .sync-refresh {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 22, 38, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      color: var(--gold);
+      transition: border-color 0.2s ease, transform 0.12s ease, background-color 0.2s ease;
+    }
+
+    .sync-refresh:hover {
+      border-color: rgba(226, 192, 116, 0.45);
+      background: var(--gold-soft);
+    }
+
+    .sync-refresh:active {
+      transform: scale(0.92);
+    }
+
+    .sync-refresh svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .sync-refresh.spinning svg {
+      animation: syncSpin 0.9s linear infinite;
+    }
+
+    .sync-err {
+      margin-bottom: 12px;
+      padding: 10px 13px;
+      border-radius: 14px;
+      border: 1px solid rgba(251, 113, 133, 0.32);
+      background: rgba(251, 113, 133, 0.1);
+      color: #fecdd3;
+      font-size: 0.82rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sync-err button {
+      flex: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(251, 113, 133, 0.22);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    @keyframes syncSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes syncPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.9;
+    }
+
+    .brand-tag::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(226, 192, 116, 0.8);
+    }
+
+    .link {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 4px 2px;
+      transition: opacity 0.15s ease;
+    }
+
+    .link:hover {
+      opacity: 0.82;
+    }
+
+    h1 {
+      font-size: 2.35rem;
+      font-weight: 800;
+      margin: 2px 0 4px;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #ffffff 0%, #f1e6cc 60%, #e2c074 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 500;
+      margin: 0 0 18px;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin: 12px 6px 14px;
+      line-height: 1.5;
+    }
+
+    h4.sec {
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 24px 6px 10px;
+      opacity: 0.92;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 40px -18px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      border-radius: 22px;
+      padding: 6px 16px;
+    }
+
+    .seg {
+      display: flex;
+      gap: 4px;
+      background: rgba(15, 22, 38, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 4px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .seg::-webkit-scrollbar {
+      display: none;
+    }
+
+    .seg button {
+      flex: 1;
+      min-width: max-content;
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+
+    .seg button:hover {
+      color: var(--text);
+    }
+
+    .seg button.on {
+      background: linear-gradient(135deg, rgba(226, 192, 116, 0.22), rgba(226, 192, 116, 0.1));
+      color: var(--gold);
+      border: 1px solid rgba(226, 192, 116, 0.35);
+      box-shadow: 0 4px 14px -4px rgba(226, 192, 116, 0.22);
+    }
+
+    .search-wrap {
+      position: sticky;
+      top: calc(10px + env(safe-area-inset-top, 0px));
+      z-index: 18;
+      margin-bottom: 14px;
+    }
+
+    .search-wrap .search-ico {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      color: var(--gold);
+      opacity: 0.78;
+      pointer-events: none;
+    }
+
+    .search {
+      margin-bottom: 0;
+      border-radius: 16px;
+      padding: 13px 40px 13px 42px;
+      background: rgba(11, 16, 28, 0.86);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      font-size: 0.96rem;
+    }
+
+    .search:focus {
+      background: rgba(13, 19, 34, 0.95);
+      border-color: rgba(226, 192, 116, 0.55);
+      box-shadow: 0 16px 38px -12px rgba(0, 0, 0, 0.9), 0 0 0 3px rgba(226, 192, 116, 0.14);
+    }
+
+    .search::placeholder {
+      color: #64748b;
+    }
+
+    .search::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .search-clear:hover {
+      background: rgba(226, 192, 116, 0.2);
+      color: var(--gold);
+    }
+
+    .search-wrap.has-q .search-clear {
+      display: flex;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 40px -18px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      border-radius: 22px;
+      padding: 16px 0;
+      margin-bottom: 16px;
+    }
+
+    .stats.two {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats div {
+      text-align: center;
+      border-left: 1px solid var(--line);
+      padding: 0 8px;
+    }
+
+    .stats div:first-child {
+      border-left: 0;
+    }
+
+    .stats b {
+      display: block;
+      font-size: 2.15rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .stats span {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .c-g { color: var(--green); }
+    .c-b { color: var(--blue); }
+    .c-gold { color: var(--gold); }
+    .c-y { color: var(--yellow); }
+    .c-r { color: var(--red); }
+    .c-o { color: var(--orange); }
+
+    .srow {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      transition: opacity 0.15s ease;
+    }
+
+    .srow:last-child {
+      border-bottom: 0;
+    }
+
+    .srow:active {
+      opacity: 0.72;
+    }
+
+    .name {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .name-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .name b {
+      display: block;
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #f8fafc;
+    }
+
+    .nick-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      background: var(--gold-soft);
+      border: 1px solid rgba(226, 192, 116, 0.34);
+      color: var(--gold);
+      line-height: 1.35;
+    }
+
+    .name small {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.88rem;
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(226, 192, 116, 0.2), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(226, 192, 116, 0.28);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+
+    .chev {
+      color: #64748b;
+      font-size: 1.4rem;
+    }
+
+    .empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 34px 14px;
+      line-height: 1.6;
+      background: var(--card);
+      border: 1px dashed var(--line);
+      border-radius: 22px;
+    }
+
+    /* Kartu Nilai & Rekap */
+    .ncard, .rcard {
+      background: var(--card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 42px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      border-radius: 22px;
+      padding: 15px 16px 16px;
+      margin-bottom: 14px;
+    }
+
+    .nhead, .rhead {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .co {
+      min-width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(226, 192, 116, 0.16), rgba(226, 192, 116, 0.04));
+      border: 1px solid rgba(226, 192, 116, 0.28);
+      color: var(--gold);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      padding: 0 8px;
+      flex: none;
+    }
+
+    .nhead .pct, .rhead .pct {
+      text-align: right;
+    }
+
+    .nhead .pct b {
+      font-size: 1.55rem;
+      display: block;
+      line-height: 1.1;
+    }
+
+    .rhead .pct b {
+      font-size: 1.4rem;
+      display: block;
+      line-height: 1.1;
+    }
+
+    .nhead .pct small, .rhead .pct small {
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .lbl {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin: 12px 2px 6px;
+    }
+
+    .lbl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 12px 2px 6px;
+    }
+
+    .lbl-row .lbl {
+      margin: 0;
+    }
+
+    .cnt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--line);
+      background: var(--card2);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .cnt-pill.cnt-0 {
+      background: var(--red-soft);
+      border-color: rgba(251, 113, 133, 0.35);
+      color: var(--red);
+    }
+
+    .cnt-pill.cnt-low {
+      background: var(--gold-soft);
+      border-color: rgba(226, 192, 116, 0.38);
+      color: var(--gold);
+    }
+
+    .cnt-pill.cnt-mid {
+      background: rgba(96, 165, 250, 0.14);
+      border-color: rgba(96, 165, 250, 0.32);
+      color: var(--blue);
+    }
+
+    .cnt-pill.cnt-full {
+      background: var(--green-soft);
+      border-color: rgba(74, 222, 128, 0.35);
+      color: var(--green);
+    }
+
+    /* Panel Pilihan Tampilan Nilai */
+    .nview-box {
+      background: var(--card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      border-radius: 20px;
+      padding: 12px 13px;
+      margin-bottom: 14px;
+    }
+
+    .nview-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 3px;
+    }
+
+    .nview-tabs button {
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+
+    .nview-tabs button.on {
+      background: linear-gradient(135deg, rgba(226, 192, 116, 0.22), rgba(226, 192, 116, 0.1));
+      color: var(--gold);
+      border: 1px solid rgba(226, 192, 116, 0.35);
+    }
+
+    .nview-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .nview-meta b {
+      color: var(--gold);
+    }
+
+    .resort-btn {
+      display: none;
+      flex: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(226, 192, 116, 0.38);
+      color: var(--gold);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .resort-btn.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nround-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-top: 10px;
+      padding-bottom: 1px;
+    }
+
+    .nround-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nround-chip {
+      flex: none;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .nround-chip.on {
+      background: var(--gold-soft);
+      border-color: rgba(226, 192, 116, 0.42);
+      color: var(--gold);
+    }
+
+    .nround-chip.alert:not(.on) {
+      border-color: rgba(251, 113, 133, 0.3);
+      color: #fda4af;
+    }
+
+    .sec-round {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .sec-round span {
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .b7 {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .b7 input, .mini {
+      text-align: center;
+      font-weight: 800;
+      padding: 11px 0;
+      border-radius: 11px;
+      font-size: 0.98rem;
+      background: rgba(7, 11, 20, 0.72);
+    }
+
+    .b7 input::placeholder {
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .tgs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .tg {
+      background: var(--card2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .tg.on {
+      background: var(--green-soft);
+      border-color: rgba(74, 222, 128, 0.35);
+      color: var(--green);
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 10px;
+    }
+
+    .mini {
+      width: 100%;
+    }
+
+    .item {
+      padding: 12px 0 4px;
+    }
+
+    .item .t {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .bar {
+      position: relative;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      margin: 12px 0 8px;
+      overflow: visible;
+    }
+
+    .bar i {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .bar u {
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      width: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      box-shadow: 0 0 8px rgba(226, 192, 116, 0.6);
+    }
+
+    .item small {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      background: var(--card2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .chip.ok {
+      background: var(--green-soft);
+      border-color: rgba(74, 222, 128, 0.32);
+      color: var(--green);
+    }
+
+    .ketr {
+      margin-top: 10px;
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .datarow {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 17px 0;
+      border-bottom: 1px solid var(--line);
+      font-weight: 600;
+      font-size: 0.96rem;
+      transition: opacity 0.15s ease;
+    }
+
+    .datarow:hover {
+      opacity: 0.85;
+    }
+
+    .datarow:last-child {
+      border-bottom: 0;
+    }
+
+    /* Navigasi Bawah Frosted Glass */
+    nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: center;
+      padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      pointer-events: none;
+    }
+
+    nav .in {
+      pointer-events: auto;
+      display: flex;
+      width: 100%;
+      max-width: 536px;
+      background: rgba(11, 16, 28, 0.84);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      padding: 6px;
+    }
+
+    nav button {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 7px 0;
+      border-radius: 16px;
+      transition: all 0.2s ease;
+    }
+
+    nav button.on {
+      color: var(--gold);
+      background: rgba(226, 192, 116, 0.12);
+    }
+
+    nav svg {
+      width: 26px;
+      height: 26px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Bottom Sheet Modal */
+    .ov {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 14, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 40;
+    }
+
+    .sheet {
+      background: linear-gradient(180deg, #131c2e 0%, #0c1220 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 0;
+      box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.85);
+      width: 100%;
+      max-width: 560px;
+      border-radius: 26px 26px 0 0;
+      padding: 22px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+      max-height: 90vh;
+      overflow: auto;
+    }
+
+    .sheet h3 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .sheet label {
+      display: block;
+      color: var(--muted);
+      font-weight: 600;
+      margin: 12px 2px 6px;
+      font-size: 0.9rem;
+    }
+
+    .live {
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin: 8px 2px 0;
+      min-height: 1.4em;
+    }
+
+    .btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btns button {
+      padding: 14px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 1rem;
+      background: var(--card2);
+      border: 1px solid var(--line);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btns button:active {
+      transform: scale(0.98);
+    }
+
+    .btns .primary {
+      background: linear-gradient(135deg, #e2c074 0%, #c69a42 100%);
+      color: #0b0f19;
+      border: 0;
+      box-shadow: 0 10px 24px -8px rgba(226, 192, 116, 0.55);
+    }
+
+    .btns .danger {
+      color: var(--red);
+      background: var(--red-soft);
+      border-color: rgba(251, 113, 133, 0.25);
+    }
+  </style>
+</head>
+<body>
+  <div class="luxury-bg" aria-hidden="true"></div>
+  <main>
+    <div class="sync-bar">
+      <span class="brand-tag">Pondok Bangsal</span>
+      <div class="sync-actions">
+        <button type="button" id="sync-pill" class="sync-pill is-syncing" data-a="syncInfo" title="Status sinkronisasi cloud">
+          <span class="sync-dot"></span>
+          <span id="sync-label">Memuat...</span>
+        </button>
+        <button type="button" id="btn-sync" class="sync-refresh" data-a="syncCloud" title="Muat ulang & sinkronkan data dari Supabase" aria-label="Muat ulang dan sinkronkan data">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+            <path d="M21 3v5h-5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="sync-err" class="sync-err" hidden></div>
+    <div id="view"></div>
+  </main>
+  <nav><div class="in" id="nav"></div></nav>
+
+  <script>
+    /* =====================================================
+       PENGATURAN (bisa Anda ubah)
+       ===================================================== */
+    const KEHADIRAN_BAIK = 75;              // batas persen kehadiran (hanya dipakai bila ada data presensi lama)
+    const JUMLAH_NILAI_BACAAN = 7;          // jumlah kolom nilai bacaan per santri
+    const SKALA_MAKS = 10;                  // nilai tertinggi (contoh di spreadsheet: 7 dan 8)
+    const BATAS_LULUS = 7;                  // rata-rata bacaan minimal agar "L" (Lulus)
+    const BATAS_UJIAN_TAJWID = null;        // isi angka (mis. 7) jika nilai ujian tajwid ikut menentukan lulus; null = tidak dipakai
+    const WAJIB_THOHAROH = false;           // true = santri harus sudah praktik thoharoh agar Lulus
+    const DAFTAR_KELAS_AWAL = ["X-A", "X-B", "XI-A"];
+
+    /* =====================================================
+       DATA, PENYIMPANAN (localStorage) & SINKRONISASI SUPABASE
+       ===================================================== */
+    const KEY = "presensi-nilai-v2";
+    const SUPABASE_URL = "https://esvvofyvqsrsaujyardv.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_VMiZCtc-IjU2r6v0ZOmR5A_PfWfpuex";
+    const SUPABASE_TABLE = "app_state";
+    const SUPABASE_ROW_ID = "pondok-bangsal-main";
+
+    let sb = null;
+    try {
+      if (window.supabase && typeof window.supabase.createClient === "function") {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      }
+    } catch (e) {}
+
+    const uid = () => Math.random().toString(36).slice(2, 9);
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const initials = n => n.trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+    const fm = v => v == null ? "–" : String(Math.round(v * 100) / 100).replace(".", ",");
+    const bulanTahun = () => new Date().toLocaleDateString("id-ID", { month: "long", year: "numeric" });
+    const newPeriode = nama => ({ id: uid(), nama: nama || bulanTahun(), mulai: "", selesai: "", data: {} });
+    const blank = () => ({ b: Array(JUMLAH_NILAI_BACAAN).fill(null), t: false, c: false, u: null, k: "" });
+    const fixS = arr => arr.map(s => ({ cocard: "", panggilan: "", daerah: "", ...s }));
+
+    function demo() {
+      const s = [
+        ["99", "Ahmad Fauzi", "Fauzi", "Makassar", "X-A"],
+        ["100", "Muhammad Ridho", "Ridho", "Kendari", "X-A"],
+        ["101", "Abdullah Rozak", "Rozak", "Palu", "X-B"],
+        ["102", "Zainal Arifin", "Zainal", "Kolaka", "X-B"],
+        ["103", "Rizki Ramadhan", "Rizki", "Bau-Bau", "XI-A"]
+      ].map(([cocard, nama, panggilan, daerah, kelas]) => ({ id: uid(), cocard, nama, panggilan, daerah, kelas }));
+      const p = newPeriode();
+      p.data[s[0].id] = { ...blank(), b: [7, 8, 8, null, null, null, null], t: true };
+      p.data[s[1].id] = { ...blank(), b: [7, 7, null, null, null, null, null], t: true, k: "SAMBANG" };
+      return { kelas: [...DAFTAR_KELAS_AWAL], santri: s, presensi: {}, periode: [p] };
+    }
+
+    function normalize(d) {
+      if (!d) return null;
+      if (Array.isArray(d.santri) && Array.isArray(d.periode) && d.periode.length)
+        return { kelas: d.kelas || [...DAFTAR_KELAS_AWAL], santri: fixS(d.santri), presensi: d.presensi || {}, periode: d.periode };
+      if (Array.isArray(d.siswa)) /* format versi lama */
+        return { kelas: d.kelas || [...DAFTAR_KELAS_AWAL], santri: fixS(d.siswa), presensi: d.presensi || {}, periode: [newPeriode()] };
+      return null;
+    }
+
+    function load() {
+      for (const k of [KEY, "presensi-nilai-v1"]) {
+        try {
+          const r = localStorage.getItem(k);
+          if (r) {
+            const n = normalize(JSON.parse(r));
+            if (n) return n;
+          }
+        } catch (e) {}
+      }
+      return demo();
+    }
+
+    let S = load();
+    let syncTimer = null;
+    let syncChain = Promise.resolve();
+    let cloudDirty = false;
+    let lastSyncError = "";
+    let showErrDetail = false;
+
+    function saveLocal() {
+      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    }
+
+    function setSyncUI(mode, text, errMsg = "") {
+      const pill = document.getElementById("sync-pill");
+      const label = document.getElementById("sync-label");
+      const btn = document.getElementById("btn-sync");
+      const errBox = document.getElementById("sync-err");
+      if (!pill || !label || !btn) return;
+
+      pill.classList.remove("is-synced", "is-syncing", "is-local");
+      pill.classList.add(mode === "synced" ? "is-synced" : mode === "syncing" ? "is-syncing" : "is-local");
+      label.textContent = text;
+      btn.classList.toggle("spinning", mode === "syncing");
+
+      lastSyncError = errMsg || "";
+      if (mode === "synced") {
+        showErrDetail = false;
+      }
+      if (errBox) {
+        if (mode === "local" && lastSyncError && showErrDetail) {
+          errBox.hidden = false;
+          errBox.innerHTML = `<span>Mode Lokal: ${esc(lastSyncError)}</span><button type="button" data-a="syncCloud">Coba lagi</button>`;
+        } else {
+          errBox.hidden = true;
+          errBox.innerHTML = "";
+        }
+      }
+    }
+
+    function queueCloudOp(fn) {
+      syncChain = syncChain.catch(() => {}).then(fn);
+      return syncChain;
+    }
+
+    async function pushToCloud() {
+      if (!sb) {
+        setSyncUI("local", "Mode Lokal", "Koneksi Supabase belum siap atau sedang offline.");
+        return false;
+      }
+      cloudDirty = false;
+      setSyncUI("syncing", "Menyimpan...");
+      const payload = {
+        id: SUPABASE_ROW_ID,
+        kelas: S.kelas,
+        santri: S.santri,
+        presensi: S.presensi,
+        periode: S.periode,
+        updated_at: new Date().toISOString()
+      };
+      try {
+        const { error } = await sb
+          .from(SUPABASE_TABLE)
+          .upsert(payload, { onConflict: "id" });
+        if (error) throw error;
+        if (!cloudDirty && !syncTimer) {
+          setSyncUI("synced", "Tersinkron");
+        }
+        return true;
+      } catch (err) {
+        cloudDirty = true;
+        showErrDetail = true;
+        setSyncUI("local", "Mode Lokal", err?.message || "Gagal menyimpan ke Supabase.");
+        return false;
+      }
+    }
+
+    function save(immediate = true) {
+      saveLocal();
+      cloudDirty = true;
+      setSyncUI("syncing", "Menyimpan...");
+      clearTimeout(syncTimer);
+      if (immediate) {
+        syncTimer = null;
+        queueCloudOp(pushToCloud);
+      } else {
+        syncTimer = setTimeout(() => {
+          syncTimer = null;
+          queueCloudOp(pushToCloud);
+        }, 500);
+      }
+    }
+
+    async function pullFromCloud() {
+      if (!sb) {
+        setSyncUI("local", "Mode Lokal", "Koneksi Supabase tidak tersedia (offline).");
+        return;
+      }
+      clearTimeout(syncTimer);
+      syncTimer = null;
+      setSyncUI("syncing", "Menyinkronkan...");
+
+      return queueCloudOp(async () => {
+        try {
+          const { data, error } = await sb
+            .from(SUPABASE_TABLE)
+            .select("id, kelas, santri, presensi, periode, updated_at")
+            .eq("id", SUPABASE_ROW_ID)
+            .maybeSingle();
+          if (error) throw error;
+
+          const isRowEmpty = !data || !Array.isArray(data.periode) || data.periode.length === 0;
+          if (isRowEmpty) {
+            await pushToCloud();
+            return;
+          }
+
+          const n = normalize(data);
+          if (n) {
+            S = n;
+            saveLocal();
+            cloudDirty = false;
+            render();
+          }
+          setSyncUI("synced", "Tersinkron");
+        } catch (err) {
+          showErrDetail = true;
+          setSyncUI("local", "Mode Lokal", err?.message || "Gagal mengambil data dari Supabase.");
+        }
+      });
+    }
+
+    const ui = { tab: "santri", f: "Semua", per: null, q: "", nView: "normal", nCnt: "all", nDirty: false };
+
+    const curPer = () => {
+      let p = S.periode.find(x => x.id === ui.per);
+      if (!p) { p = S.periode[0]; ui.per = p.id; }
+      return p;
+    };
+
+    const readD = (p, sid) => p.data[sid] || blank();
+    function getD(p, sid) {
+      const d = p.data[sid] = p.data[sid] || blank();
+      while (d.b.length < JUMLAH_NILAI_BACAAN) d.b.push(null);
+      return d;
+    }
+
+    function rata(d) {
+      const v = d.b.filter(x => x != null);
+      return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+    }
+
+    function status(d) { /* "L", "TL", atau null (belum dinilai) */
+      const r = rata(d);
+      if (r == null) return null;
+      let ok = r >= BATAS_LULUS;
+      if (BATAS_UJIAN_TAJWID != null && d.u != null && d.u < BATAS_UJIAN_TAJWID) ok = false;
+      if (WAJIB_THOHAROH && !d.t) ok = false;
+      return ok ? "L" : "TL";
+    }
+
+    const stLabel = st => st === "L" ? "Lulus (L)" : st === "TL" ? "Tidak lulus (TL)" : "Belum dinilai";
+    const stClass = st => st === "L" ? "c-g" : st === "TL" ? "c-r" : "";
+
+    function sortS(list) {
+      return list.slice().sort((a, b) => {
+        const ca = parseInt(a.cocard, 10), cb = parseInt(b.cocard, 10);
+        const na = isNaN(ca), nb = isNaN(cb);
+        if (na && nb) return a.nama.localeCompare(b.nama);
+        if (na) return 1;
+        if (nb) return -1;
+        return (ca - cb) || a.nama.localeCompare(b.nama);
+      });
+    }
+
+    const cocok = (s, q) => {
+      q = q.trim().toLowerCase();
+      return !q || [s.cocard, s.nama, s.panggilan, s.daerah].some(x => String(x || "").toLowerCase().includes(q));
+    };
+
+    const filtered = () => sortS(S.santri.filter(s => (ui.f === "Semua" || s.kelas === ui.f) && cocok(s, ui.q)));
+    const meta = s => [s.kelas, s.daerah].filter(Boolean).join(" · ");
+    const emptyMsg = txt => ui.q.trim()
+      ? `<div class="empty">Tidak ada hasil untuk “${esc(ui.q.trim())}”.</div>`
+      : `<div class="empty">${txt}</div>`;
+
+    /* =====================================================
+       UTILITAS TAMPILAN
+       ===================================================== */
+    const $ = id => document.getElementById(id);
+
+    function seg() {
+      return `<div class="seg">${["Semua", ...S.kelas].map(k =>
+        `<button class="${ui.f === k ? "on" : ""}" data-a="filter" data-v="${esc(k)}">${esc(k)}</button>`).join("")}</div>`;
+    }
+
+    function pills() {
+      curPer();
+      return `<div class="seg">${S.periode.map(p =>
+        `<button class="${p.id === ui.per ? "on" : ""}" data-a="periode" data-v="${p.id}">${esc(p.nama)}</button>`).join("")}
+        <button data-a="tambahPeriode">＋ Periode</button></div>`;
+    }
+
+    const searchBox = ph => `<div class="search-wrap${ui.q ? " has-q" : ""}">
+      <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" class="search" type="search" autocomplete="off" placeholder="${esc(ph || "Cari co-card, nama, panggilan, atau daerah")}" value="${esc(ui.q)}">
+      <button type="button" class="search-clear" data-a="clearSearch" aria-label="Hapus pencarian">✕</button>
+    </div>`;
+
+    const ICON = {
+      santri: '<svg viewBox="0 0 32 32"><circle cx="12" cy="11" r="4.5"/><path d="M3.5 26c0-5 3.5-8 8.5-8s8.5 3 8.5 8"/><circle cx="22.5" cy="12" r="3.5"/><path d="M24 19c3 .5 5 3 5 7"/></svg>',
+      nilai: '<svg viewBox="0 0 32 32"><rect x="7" y="5" width="18" height="23" rx="3"/><path d="M12 5V3.5h8V5M11.5 14h9M11.5 19h9M11.5 24h5"/></svg>',
+      rekap: '<svg viewBox="0 0 32 32"><path d="M4 27h24M9 27V12M15 27V6M21 27V17M27 27V20"/></svg>'
+    };
+    const TABS = [["santri", "Santri"], ["nilai", "Nilai"], ["rekap", "Rekap"]];
+
+    function openModal({ title, fields = [], buttons = [] }) {
+      const m = document.createElement("div");
+      m.className = "ov";
+      const fh = f => {
+        let input;
+        if (f.type === "select") input = `<select name="${f.key}">${f.options.map(o => `<option ${o === f.value ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+        else if (f.type === "textarea") input = `<textarea name="${f.key}" placeholder="${esc(f.placeholder || "")}">${esc(f.value || "")}</textarea>`;
+        else input = `<input name="${f.key}" type="${f.type || "text"}" value="${esc(f.value ?? "")}" placeholder="${esc(f.placeholder || "")}" ${f.type === "number" ? 'inputmode="decimal"' : ""}>`;
+        return `<label>${esc(f.label)}</label>${input}${f.live ? '<div class="live"></div>' : ""}`;
+      };
+      m.innerHTML = `<div class="sheet"><h3>${esc(title)}</h3>${fields.map(fh).join("")}<div class="btns"></div></div>`;
+      const vals = () => {
+        const v = {};
+        m.querySelectorAll("[name]").forEach(i => v[i.name] = i.value);
+        return v;
+      };
+      const lf = fields.find(f => f.live), lv = m.querySelector(".live");
+      if (lf) {
+        const upd = () => { lv.textContent = lf.live(vals()); };
+        m.addEventListener("input", upd);
+        m.addEventListener("change", upd);
+        upd();
+      }
+      const box = m.querySelector(".btns");
+      buttons.forEach(b => {
+        const el = document.createElement("button");
+        el.textContent = b.label;
+        el.className = b.kind || "";
+        el.onclick = () => { if (b.fn && b.fn(vals()) === false) return; m.remove(); };
+        box.appendChild(el);
+      });
+      m.addEventListener("click", e => { if (e.target === m) m.remove(); });
+      document.body.appendChild(m);
+      const first = m.querySelector("input,textarea,select");
+      if (first) setTimeout(() => first.focus(), 50);
+    }
+
+    /* =====================================================
+       TAMPILAN: SANTRI
+       ===================================================== */
+    function vSantri() {
+      const list = filtered();
+      return {
+        head: `
+          <div class="top">
+            <button class="link" data-a="tambahSantri">＋ Tambah</button>
+          </div>
+          <h1>Santri</h1>
+          <p class="sub">${S.santri.length} santri · <button class="link" style="font-size:.95rem" data-a="kelolaKelas">Kelola kelas</button></p>
+          ${seg()}${searchBox()}`,
+        body: list.length ? `<div class="card">${list.map(s => `
+          <button class="srow" style="width:100%;text-align:left" data-a="editSantri" data-id="${s.id}">
+            <span class="co">${esc(s.cocard || "–")}</span>
+            <div class="name">
+              <div class="name-line"><b>${esc(s.nama)}</b>${s.panggilan ? `<span class="nick-pill">${esc(s.panggilan)}</span>` : ""}</div>
+              <small>${esc(meta(s))}</small>
+            </div>
+            <span class="chev">›</span>
+          </button>`).join("")}</div>
+          <p class="note">${ui.q.trim() ? `${list.length} hasil pencarian. ` : ""}Ketuk nama untuk mengubah, mengisi nama panggilan, atau menghapus.</p>`
+          : emptyMsg("Belum ada santri di kelas ini. Ketuk “Tambah”.")
+      };
+    }
+
+    /* =====================================================
+       TAMPILAN: NILAI
+       ===================================================== */
+    function jumlahNilai(d) {
+      return d.b.filter(x => x != null).length;
+    }
+
+    function cntClass(n, minN, maxN) {
+      if (n === 0) return "cnt-0";
+      if (n >= JUMLAH_NILAI_BACAAN) return "cnt-full";
+      if (minN < maxN && n === minN) return "cnt-low";
+      return "cnt-mid";
+    }
+
+    function pemerataanStats(list, p) {
+      const counts = new Map();
+      let minN = Infinity, maxN = -1;
+      list.forEach(s => {
+        const n = jumlahNilai(readD(p, s.id));
+        counts.set(n, (counts.get(n) || 0) + 1);
+        if (n < minN) minN = n;
+        if (n > maxN) maxN = n;
+      });
+      if (!list.length) return { counts, minN: 0, maxN: 0, msg: "" };
+      const needCount = counts.get(minN) || 0;
+      let msg;
+      if (minN === maxN) {
+        msg = minN === 0
+          ? "Belum ada penilaian bacaan di daftar ini."
+          : `Semua santri sudah rata <b>${minN}× penilaian</b> ✓`;
+      } else if (minN === 0) {
+        msg = `Target <b>1× rata</b>: masih ada <b>${needCount} santri</b> belum dinilai (0×).`;
+      } else {
+        msg = `Semua min. ${minN}× · Menuju <b>${minN + 1}×</b>: <b>${needCount} santri</b> masih ${minN}×.`;
+      }
+      return { counts, minN, maxN, msg };
+    }
+
+    function ncard(s, p, minN = 0, maxN = 0) {
+      const d = readD(p, s.id), st = status(d), cnt = jumlahNilai(d);
+      const ins = Array.from({ length: JUMLAH_NILAI_BACAAN }, (_, i) =>
+        `<input type="number" inputmode="decimal" min="0" max="${SKALA_MAKS}" step="any" placeholder="${i + 1}"
+          data-f="b" data-i="${i}" data-sid="${s.id}" value="${d.b[i] ?? ""}">`).join("");
+      return `<div class="ncard" data-sid="${s.id}">
+        <button class="nhead" data-a="editSantri" data-id="${s.id}">
+          <span class="co">${esc(s.cocard || "–")}</span>
+          <div class="name"><div class="name-line"><b>${esc(s.nama)}</b>${s.panggilan ? `<span class="nick-pill">${esc(s.panggilan)}</span>` : ""}</div><small>${esc([s.kelas, s.daerah].filter(Boolean).join(" · "))}</small></div>
+          <div class="pct"><b class="avg c-gold">${fm(rata(d))}</b><small class="bd ${stClass(st)}">${stLabel(st)}</small></div>
+        </button>
+        <div class="lbl-row">
+          <div class="lbl">Nilai bacaan (${JUMLAH_NILAI_BACAAN} kolom)</div>
+          <span class="cnt-pill ${cntClass(cnt, minN, maxN)}">${cnt}/${JUMLAH_NILAI_BACAAN} dinilai</span>
+        </div>
+        <div class="b7">${ins}</div>
+        <div class="tgs">
+          <button class="tg ${d.t ? "on" : ""}" data-a="toggle" data-f="t" data-sid="${s.id}">${d.t ? "✓" : "○"} Praktik Thoharoh</button>
+          <button class="tg ${d.c ? "on" : ""}" data-a="toggle" data-f="c" data-sid="${s.id}">${d.c ? "✓" : "○"} Catatan Tajwid</button>
+        </div>
+        <div class="two">
+          <div><div class="lbl">Ujian Tajwid</div>
+            <input class="mini" type="number" inputmode="decimal" min="0" max="${SKALA_MAKS}" step="any" placeholder="–" data-f="u" data-sid="${s.id}" value="${d.u ?? ""}"></div>
+          <div><div class="lbl">Keterangan</div>
+            <input class="mini" style="text-align:left;padding:11px 12px;font-weight:600" type="text" placeholder="mis. SAMBANG" data-f="k" data-sid="${s.id}" value="${esc(d.k)}"></div>
+        </div>
+      </div>`;
+    }
+
+    function renderRoundChipsHTML(list, stats) {
+      const sortedCounts = [...stats.counts.keys()].sort((a, b) => a - b);
+      const chips = [
+        `<button type="button" class="nround-chip ${ui.nCnt === "all" ? "on" : ""}" data-a="setNCnt" data-v="all">Semua (${list.length})</button>`,
+        ...sortedCounts.map(n => {
+          const total = stats.counts.get(n);
+          const isAlert = n === 0 ? " alert" : "";
+          const isOn = ui.nCnt === String(n) ? " on" : "";
+          return `<button type="button" class="nround-chip${isOn}${isAlert}" data-a="setNCnt" data-v="${n}">${n}× (${total})</button>`;
+        })
+      ];
+      return chips.join("");
+    }
+
+    function vNilai() {
+      const p = curPer(), baseList = filtered();
+      const stats = pemerataanStats(baseList, p);
+      if (ui.nCnt !== "all" && !stats.counts.has(Number(ui.nCnt))) ui.nCnt = "all";
+
+      let shown = ui.nCnt === "all"
+        ? baseList.slice()
+        : baseList.filter(s => jumlahNilai(readD(p, s.id)) === Number(ui.nCnt));
+
+      if (ui.nView === "kelompok") {
+        shown.sort((a, b) => jumlahNilai(readD(p, a.id)) - jumlahNilai(readD(p, b.id)));
+      }
+
+      const controls = baseList.length ? `
+        <div class="nview-box">
+          <div class="nview-tabs" role="tablist" aria-label="Tampilan urutan nilai">
+            <button type="button" class="${ui.nView === "normal" ? "on" : ""}" data-a="setNView" data-v="normal">Daftar Biasa</button>
+            <button type="button" class="${ui.nView === "kelompok" ? "on" : ""}" data-a="setNView" data-v="kelompok">Per Putaran</button>
+          </div>
+          <div class="nview-meta">
+            <span id="nilai-info-line">${stats.msg}</span>
+            <button type="button" id="btn-resort" class="resort-btn ${ui.nDirty ? "show" : ""}" data-a="resortNilai">↻ Urutkan</button>
+          </div>
+          <div id="nilai-round-chips" class="nround-chips">${renderRoundChipsHTML(baseList, stats)}</div>
+        </div>` : "";
+
+      let listHTML = "";
+      if (!baseList.length) {
+        listHTML = emptyMsg("Belum ada santri di kelas ini. Ketuk “Tambah santri”.");
+      } else if (!shown.length) {
+        listHTML = emptyMsg("Tidak ada santri pada filter jumlah penilaian ini.");
+      } else if (ui.nView === "kelompok") {
+        const groups = new Map();
+        shown.forEach(s => {
+          const cnt = jumlahNilai(readD(p, s.id));
+          if (!groups.has(cnt)) groups.set(cnt, []);
+          groups.get(cnt).push(s);
+        });
+        listHTML = [...groups.entries()].map(([cnt, items]) => {
+          const title = cnt === 0
+            ? "Belum Dinilai (0×)"
+            : cnt >= JUMLAH_NILAI_BACAAN
+              ? `Lengkap (${cnt}×)`
+              : `Sudah ${cnt}× Penilaian`;
+          return `<div class="sec-round">${title}<span>${items.length} santri</span></div>` +
+            items.map(s => ncard(s, p, stats.minN, stats.maxN)).join("");
+        }).join("");
+      } else {
+        listHTML = shown.map(s => ncard(s, p, stats.minN, stats.maxN)).join("");
+      }
+
+      const noteHTML = shown.length
+        ? `<p class="note">Semua kolom (1–${JUMLAH_NILAI_BACAAN}) tetap bisa diisi kapan saja. Nilai tersimpan otomatis dan rata-rata dihitung dari kolom yang terisi.</p>`
+        : "";
+
+      return {
+        head: `
+          <div class="top">
+            <button class="link" data-a="tambahSantri">＋ Tambah santri</button>
+          </div>
+          <h1>Nilai</h1>
+          <p class="sub">${esc(p.nama)} · <button class="link" style="font-size:.95rem" data-a="ubahPeriode">Ubah periode</button></p>
+          ${pills()}${seg()}${searchBox()}`,
+        body: controls + listHTML + noteHTML
+      };
+    }
+
+    function updateCard(card, sid, countChanged = false) {
+      if (!card) return;
+      const p = curPer(), d = readD(p, sid), st = status(d);
+      card.querySelector(".avg").textContent = fm(rata(d));
+      const bd = card.querySelector(".bd");
+      bd.textContent = stLabel(st);
+      bd.className = "bd " + stClass(st);
+
+      if (!countChanged) return;
+      const baseList = filtered();
+      const stats = pemerataanStats(baseList, p);
+      document.querySelectorAll(".ncard[data-sid]").forEach(el => {
+        const pill = el.querySelector(".cnt-pill");
+        if (!pill) return;
+        const c = jumlahNilai(readD(p, el.dataset.sid));
+        pill.textContent = `${c}/${JUMLAH_NILAI_BACAAN} dinilai`;
+        pill.className = "cnt-pill " + cntClass(c, stats.minN, stats.maxN);
+      });
+      const infoEl = $("nilai-info-line");
+      if (infoEl) infoEl.innerHTML = stats.msg;
+      const chipsEl = $("nilai-round-chips");
+      if (chipsEl) chipsEl.innerHTML = renderRoundChipsHTML(baseList, stats);
+      if (ui.nView !== "normal" || ui.nCnt !== "all") {
+        ui.nDirty = true;
+        const rb = $("btn-resort");
+        if (rb) rb.classList.add("show");
+      }
+    }
+
+    /* =====================================================
+       TAMPILAN: REKAP
+       ===================================================== */
+    const adaPresensi = () => Object.keys(S.presensi).length > 0;
+
+    function statS(s, p) {
+      let t = 0, h = 0;
+      for (const dt in S.presensi) {
+        if (p.mulai && dt < p.mulai) continue;
+        if (p.selesai && dt > p.selesai) continue;
+        const c = S.presensi[dt][s.id];
+        if (c) { t++; if (c === "H") h++; }
+      }
+      const d = readD(p, s.id);
+      return { t, h, pct: t ? Math.round(h / t * 100) : null, d, r: rata(d), st: status(d) };
+    }
+
+    function rcard(s, x) {
+      const pc = x.pct == null ? "–" : x.pct + "%";
+      const pcl = x.pct == null ? "" : (x.pct >= KEHADIRAN_BAIK ? "c-g" : "c-r");
+      const n = x.d.b.filter(v => v != null).length;
+      const w = x.r == null ? 0 : Math.min(100, x.r / SKALA_MAKS * 100);
+      const lab = x.st === "L" ? `<span class="c-g">✓ LULUS (L)</span>`
+        : x.st === "TL" ? `<span class="c-r">TIDAK LULUS (TL)</span>`
+          : `<span style="color:var(--muted)">Belum dinilai</span>`;
+      const right = adaPresensi()
+        ? `<div class="pct"><b class="${pcl}">${pc}</b><small>hadir ${x.h}/${x.t}</small></div>`
+        : `<div class="pct"><b class="c-gold">${fm(x.r)}</b><small>rata-rata</small></div>`;
+      const barColor = x.st === "TL"
+        ? "linear-gradient(90deg, #fb7185, #f43f5e)"
+        : "linear-gradient(90deg, #34d399, #4ade80)";
+
+      return `<div class="rcard">
+        <div class="rhead"><span class="co">${esc(s.cocard || "–")}</span>
+          <div class="name"><div class="name-line"><b>${esc(s.nama)}</b>${s.panggilan ? `<span class="nick-pill">${esc(s.panggilan)}</span>` : ""}</div><small>${esc([s.kelas, s.daerah].filter(Boolean).join(" · "))}</small></div>${right}</div>
+        <div class="item"><div class="t"><span>Nilai bacaan</span>${lab}</div>
+          <div class="bar"><i style="width:${w}%;background:${barColor}"></i><u style="left:${BATAS_LULUS / SKALA_MAKS * 100}%"></u></div>
+          <small>Rata-rata ${fm(x.r)} dari ${n} nilai · batas lulus ${BATAS_LULUS}</small>
+          <div class="chips">
+            <span class="chip ${x.d.t ? "ok" : ""}">${x.d.t ? "✓" : "○"} Praktik Thoharoh</span>
+            <span class="chip ${x.d.c ? "ok" : ""}">${x.d.c ? "✓" : "○"} Catatan Tajwid</span>
+            <span class="chip ${x.d.u != null ? "ok" : ""}">Ujian Tajwid: ${fm(x.d.u)}</span>
+          </div>
+          ${x.d.k ? `<div class="ketr">Keterangan: ${esc(x.d.k)}</div>` : ""}
+        </div></div>`;
+    }
+
+    function vRekap() {
+      const p = curPer(), ada = adaPresensi();
+      const rows = filtered().map(s => ({ s, x: statS(s, p) }));
+      let T = 0, H = 0, sr = 0, nr = 0, nL = 0;
+      rows.forEach(({ x }) => {
+        T += x.t; H += x.h;
+        if (x.r != null) { sr += x.r; nr++; }
+        if (x.st === "L") nL++;
+      });
+      const perhatian = rows.filter(({ x }) => x.st === "TL" || (ada && x.pct != null && x.pct < KEHADIRAN_BAIK));
+      const sesuai = rows.filter(r => !perhatian.includes(r) && r.x.st === "L");
+      const belum = rows.filter(r => !perhatian.includes(r) && r.x.st == null);
+
+      return {
+        head: `
+          <h1>Rekap</h1>
+          <p class="sub">Nilai bacaan${ada ? " dan kehadiran" : ""}</p>
+          ${pills()}${seg()}${searchBox()}`,
+        body: `
+          <div class="stats ${ada ? "" : "two"}">
+            ${ada ? `<div><b class="c-gold">${T ? Math.round(H / T * 100) + "%" : "–"}</b><span>Kehadiran</span></div>` : ""}
+            <div><b class="c-gold">${nr ? fm(sr / nr) : "–"}</b><span>Rata-rata bacaan</span></div>
+            <div><b class="c-g">${rows.length ? nL + "/" + rows.length : "–"}</b><span>Lulus</span></div>
+          </div>
+          <p class="note">Lulus (L) bila rata-rata bacaan ≥ ${BATAS_LULUS}. Garis emas pada bar menandai batas lulus.${ui.q.trim() ? " Ringkasan di atas hanya menghitung hasil pencarian." : ""}</p>
+          ${perhatian.length ? `<h4 class="sec">Perlu perhatian (${perhatian.length})</h4>${perhatian.map(({ s, x }) => rcard(s, x)).join("")}` : ""}
+          ${sesuai.length ? `<h4 class="sec">Lulus (${sesuai.length})</h4>${sesuai.map(({ s, x }) => rcard(s, x)).join("")}` : ""}
+          ${belum.length ? `<h4 class="sec">Belum dinilai (${belum.length})</h4>${belum.map(({ s, x }) => rcard(s, x)).join("")}` : ""}
+          ${!rows.length ? emptyMsg("Belum ada santri.") : ""}
+          <h4 class="sec">Data & Cadangan</h4>
+          <div class="card" style="padding:0 16px">
+            <button class="datarow c-gold" data-a="unduhCsv">Unduh rekap periode ini (CSV untuk spreadsheet)</button>
+            <button class="datarow c-b" data-a="unduh">Unduh cadangan (JSON)</button>
+            <button class="datarow c-b" data-a="pulihkan">Pulihkan dari cadangan</button>
+            <button class="datarow c-r" data-a="resetDemo">Reset data demo</button>
+            <button class="datarow c-r" data-a="kosongkan">Kosongkan semua data</button>
+          </div>
+          <p class="note">Data tersimpan di browser ini dan disinkronkan ke cloud (Supabase). Unduh cadangan secara berkala.</p>
+          <input type="file" id="berkas" accept=".json,application/json" style="display:none">`
+      };
+    }
+
+    /* =====================================================
+       RENDER
+       ===================================================== */
+    const VIEWS = { santri: vSantri, nilai: vNilai, rekap: vRekap };
+
+    function render() {
+      if (ui.f !== "Semua" && !S.kelas.includes(ui.f)) ui.f = "Semua";
+      const v = VIEWS[ui.tab]();
+      $("view").innerHTML = v.head + `<div id="body">${v.body}</div>`;
+      $("nav").innerHTML = TABS.map(([k, l]) =>
+        `<button class="${ui.tab === k ? "on" : ""}" data-a="tab" data-v="${k}">${ICON[k]}<span>${l}</span></button>`).join("");
+      const f = $("berkas");
+      if (f) f.onchange = pulihFile;
+    }
+
+    function renderBody() {
+      $("body").innerHTML = VIEWS[ui.tab]().body;
+    }
+
+    /* =====================================================
+       IMPOR: tempel banyak santri dari spreadsheet
+       Kolom: Co-card | Nama | Asal daerah | (opsional) Kelas
+       ===================================================== */
+    const isNum = x => /^\d+$/.test(String(x || "").trim());
+
+    function parseImport(text, kelasDefault, kelasList) {
+      const lines = String(text || "").replace(/\r/g, "").split("\n").map(l => l.replace(/\u00a0/g, " ")).filter(l => l.trim());
+      const rows = [];
+      lines.forEach((line, idx) => {
+        let cols;
+        if (line.includes("\t")) cols = line.split("\t");
+        else if (/[;|]/.test(line)) cols = line.split(/[;|]/);
+        else if (/^\s*\d+\s*,/.test(line)) cols = line.split(",");
+        else {
+          const m = line.match(/^\s*(\d+)[\s.:-]+(.+?)(?:\s{2,}(.+))?\s*$/);
+          cols = m ? [m[1], m[2], m[3] || ""] : ["", line.trim(), ""];
+        }
+        cols = cols.map(x => x.trim());
+        if (idx === 0 && /^(no\.?|co-?card|nama.*)$/i.test(cols[0])) return;
+        if (cols.length >= 4 && isNum(cols[0]) && isNum(cols[1])) cols.shift();
+        let cocard, nama, panggilan, daerah, kls;
+        if (isNum(cols[0])) {
+          if (cols.length >= 5) [cocard, nama, panggilan, daerah, kls] = cols;
+          else { [cocard, nama, daerah, kls] = cols; panggilan = ""; }
+        } else {
+          cocard = "";
+          if (cols.length >= 4) [nama, panggilan, daerah, kls] = cols;
+          else { [nama, daerah, kls] = cols; panggilan = ""; }
+        }
+        nama = (nama || "").trim();
+        if (!nama) return;
+        const kelas = kelasList.find(k => k.toLowerCase() === String(kls || "").trim().toLowerCase()) || kelasDefault;
+        rows.push({ cocard: (cocard || "").trim(), nama, panggilan: (panggilan || "").trim(), daerah: (daerah || "").trim(), kelas });
+      });
+      return rows;
+    }
+
+    /* =====================================================
+       AKSI
+       ===================================================== */
+    async function download(nama, blob) {
+      const a = document.createElement("a");
+      const url = URL.createObjectURL(blob);
+      a.href = url;
+      a.download = nama;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    const act = {
+      syncCloud() { pullFromCloud(); },
+      syncInfo() {
+        if (lastSyncError) {
+          showErrDetail = !showErrDetail;
+          setSyncUI("local", "Mode Lokal", lastSyncError);
+        } else {
+          pullFromCloud();
+        }
+      },
+      tab(v) { ui.tab = v; ui.q = ""; ui.nCnt = "all"; ui.nDirty = false; render(); window.scrollTo(0, 0); },
+      filter(v) { ui.f = v; ui.nCnt = "all"; ui.nDirty = false; render(); },
+      periode(v) { ui.per = v; ui.nCnt = "all"; ui.nDirty = false; render(); },
+      setNView(v) { ui.nView = v; ui.nDirty = false; renderBody(); },
+      setNCnt(v) { ui.nCnt = v; ui.nDirty = false; renderBody(); },
+      resortNilai() { ui.nDirty = false; renderBody(); },
+      clearSearch() {
+        ui.q = "";
+        const qEl = $("q");
+        if (qEl) {
+          qEl.value = "";
+          qEl.closest(".search-wrap")?.classList.remove("has-q");
+          qEl.focus();
+        }
+        renderBody();
+      },
+
+      /* Santri */
+      tambahSantri() {
+        if (!S.kelas.length) { act.kelolaKelas(); return; }
+        const kd = S.kelas.includes(ui.f) ? ui.f : S.kelas[0];
+        openModal({
+          title: "Tambah santri",
+          fields: [
+            {
+              key: "teks",
+              label: "Tempel dari spreadsheet: kolom Co-card, Nama, Asal Daerah (boleh banyak baris sekaligus)",
+              type: "textarea",
+              placeholder: "Salin sel-sel dari spreadsheet lalu tempel di sini. Satu santri per baris.",
+              live: v => {
+                const rows = parseImport(v.teks, v.kelas, S.kelas);
+                if (!rows.length) return "";
+                const ada = new Set(S.santri.map(s => s.cocard).filter(Boolean));
+                const dup = rows.filter(r => r.cocard && ada.has(r.cocard)).length;
+                const r0 = rows[0];
+                return `Terbaca ${rows.length} santri${dup ? ` · ${dup} co-card sudah ada (dilewati)` : ""}. Contoh: ${r0.cocard || "–"} · ${r0.nama} · ${r0.daerah || "–"}`;
+              }
+            },
+            {
+              key: "panggilan",
+              label: "Nama panggilan (opsional, bila menambah 1 santri)",
+              placeholder: "mis. Fauzi"
+            },
+            { key: "kelas", label: "Kelas (dipakai bila tidak ada kolom kelas)", type: "select", options: S.kelas, value: kd }
+          ],
+          buttons: [
+            {
+              label: "Simpan",
+              kind: "primary",
+              fn: v => {
+                const rows = parseImport(v.teks, v.kelas, S.kelas);
+                if (!rows.length) return false;
+                if (rows.length === 1 && v.panggilan && v.panggilan.trim() && !rows[0].panggilan) {
+                  rows[0].panggilan = v.panggilan.trim();
+                }
+                const ada = new Set(S.santri.map(s => s.cocard).filter(Boolean));
+                let n = 0, skip = 0;
+                rows.forEach(r => {
+                  if (r.cocard && ada.has(r.cocard)) { skip++; return; }
+                  if (r.cocard) ada.add(r.cocard);
+                  S.santri.push({ id: uid(), ...r });
+                  n++;
+                });
+                save();
+                render();
+                if (skip) alert(`${n} santri ditambahkan. ${skip} dilewati karena co-card sudah ada.`);
+              }
+            },
+            { label: "Batal" }
+          ]
+        });
+      },
+
+      editSantri(v, t) {
+        const s = S.santri.find(x => x.id === t.dataset.id);
+        if (!s) return;
+        const opts = S.kelas.includes(s.kelas) ? S.kelas : [s.kelas, ...S.kelas];
+        openModal({
+          title: "Ubah santri",
+          fields: [
+            { key: "cocard", label: "Co-card", value: s.cocard, placeholder: "mis. 99" },
+            { key: "nama", label: "Nama lengkap", value: s.nama },
+            { key: "panggilan", label: "Nama panggilan", value: s.panggilan || "", placeholder: "mis. Fauzi" },
+            { key: "daerah", label: "Asal daerah", value: s.daerah, placeholder: "mis. Kendari" },
+            { key: "kelas", label: "Kelas", type: "select", options: opts, value: s.kelas }
+          ],
+          buttons: [
+            {
+              label: "Simpan",
+              kind: "primary",
+              fn: v => {
+                if (!v.nama.trim()) return false;
+                s.cocard = v.cocard.trim();
+                s.nama = v.nama.trim();
+                s.panggilan = v.panggilan.trim();
+                s.daerah = v.daerah.trim();
+                s.kelas = v.kelas;
+                save();
+                render();
+              }
+            },
+            {
+              label: "Hapus santri",
+              kind: "danger",
+              fn: () => {
+                if (!confirm(`Hapus ${s.nama}? Data nilainya ikut terhapus.`)) return false;
+                S.santri = S.santri.filter(x => x.id !== s.id);
+                for (const d in S.presensi) {
+                  delete S.presensi[d][s.id];
+                  if (!Object.keys(S.presensi[d]).length) delete S.presensi[d];
+                }
+                S.periode.forEach(p => delete p.data[s.id]);
+                save();
+                render();
+              }
+            },
+            { label: "Batal" }
+          ]
+        });
+      },
+
+      kelolaKelas() {
+        openModal({
+          title: "Kelola kelas",
+          fields: [{ key: "kelas", label: "Daftar kelas (pisahkan dengan koma)", value: S.kelas.join(", "), placeholder: "X-A, X-B, XI-A" }],
+          buttons: [
+            {
+              label: "Simpan",
+              kind: "primary",
+              fn: v => {
+                const arr = [...new Set(v.kelas.split(",").map(x => x.trim()).filter(Boolean))];
+                if (!arr.length) return false;
+                S.kelas = arr;
+                save();
+                render();
+              }
+            },
+            { label: "Batal" }
+          ]
+        });
+      },
+
+      /* Nilai */
+      toggle(v, t) {
+        const d = getD(curPer(), t.dataset.sid), f = t.dataset.f;
+        d[f] = !d[f];
+        save();
+        t.classList.toggle("on", d[f]);
+        t.textContent = (d[f] ? "✓ " : "○ ") + (f === "t" ? "Praktik Thoharoh" : "Catatan Tajwid");
+        updateCard(t.closest(".ncard"), t.dataset.sid);
+      },
+      tambahPeriode() { formPeriode(null); },
+      ubahPeriode() { formPeriode(curPer()); },
+
+      /* Data */
+      unduhCsv() {
+        const p = curPer(), list = filtered();
+        const head = [
+          "NO", "CO-CARD", "NAMA LENGKAP", "NAMA PANGGILAN", "ASAL DAERAH", "KELAS",
+          ...Array.from({ length: JUMLAH_NILAI_BACAAN }, (_, i) => "NILAI BACAAN " + (i + 1)),
+          "NILAI RATA-RATA", "LULUS / TIDAK LULUS (L / TL)", "PRAKTIK THOHAROH", "CEK CATATAN TAJWID", "NILAI UJIAN TAJWID", "KETERANGAN"
+        ];
+        const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const rows = list.map((s, i) => {
+          const d = readD(p, s.id), r = rata(d), st = status(d);
+          return [
+            i + 1, s.cocard, s.nama, s.panggilan || "", s.daerah, s.kelas, ...d.b.map(v => v ?? ""),
+            r == null ? "" : Math.round(r * 100) / 100, st || "", d.t ? "v" : "", d.c ? "v" : "", d.u ?? "", d.k
+          ].map(q).join(",");
+        });
+        const csv = "\uFEFF" + [head.map(q).join(","), ...rows].join("\r\n");
+        download(`rekap-nilai-${p.nama.replace(/\s+/g, "-")}.csv`, new Blob([csv], { type: "text/csv;charset=utf-8" }));
+      },
+      unduh() {
+        const d = new Date(), z = n => String(n).padStart(2, "0");
+        download(
+          `cadangan-santri-${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}.json`,
+          new Blob([JSON.stringify(S, null, 2)], { type: "application/json" })
+        );
+      },
+      pulihkan() { $("berkas").click(); },
+      resetDemo() {
+        if (confirm("Ganti semua data dengan data contoh?")) {
+          S = demo();
+          ui.per = null;
+          save();
+          render();
+        }
+      },
+      kosongkan() {
+        if (confirm("Hapus SEMUA data santri dan nilai? Tindakan ini tidak bisa dibatalkan.")) {
+          S = { kelas: [...DAFTAR_KELAS_AWAL], santri: [], presensi: {}, periode: [newPeriode()] };
+          ui.per = null;
+          save();
+          render();
+        }
+      }
+    };
+
+    function formPeriode(p) {
+      openModal({
+        title: p ? "Ubah periode" : "Tambah periode",
+        fields: [
+          { key: "nama", label: "Nama periode", value: p?.nama ?? "", placeholder: "November–Desember 2026" },
+          { key: "mulai", label: "Presensi dihitung dari tanggal (opsional, bila ada data presensi lama)", type: "date", value: p?.mulai ?? "" },
+          { key: "selesai", label: "Sampai tanggal (opsional)", type: "date", value: p?.selesai ?? "" }
+        ],
+        buttons: [
+          {
+            label: "Simpan",
+            kind: "primary",
+            fn: v => {
+              if (!v.nama.trim()) return false;
+              const data = { nama: v.nama.trim(), mulai: v.mulai, selesai: v.selesai };
+              if (p) Object.assign(p, data);
+              else {
+                const n = { id: uid(), data: {}, ...data };
+                S.periode.push(n);
+                ui.per = n.id;
+              }
+              save();
+              render();
+            }
+          },
+          ...(p && S.periode.length > 1 ? [{
+            label: "Hapus periode",
+            kind: "danger",
+            fn: () => {
+              if (!confirm(`Hapus periode “${p.nama}” beserta semua nilainya?`)) return false;
+              S.periode = S.periode.filter(x => x.id !== p.id);
+              ui.per = null;
+              save();
+              render();
+            }
+          }] : []),
+          { label: "Batal" }
+        ]
+      });
+    }
+
+    function pulihFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const n = normalize(JSON.parse(r.result));
+          if (!n) throw 0;
+          if (confirm("Ganti data saat ini dengan data dari cadangan?")) {
+            S = n;
+            ui.per = null;
+            save();
+            render();
+          }
+        } catch (err) {
+          alert("Berkas cadangan tidak valid.");
+        }
+      };
+      r.readAsText(file);
+    }
+
+    document.addEventListener("click", e => {
+      const t = e.target.closest("[data-a]");
+      if (t && act[t.dataset.a]) act[t.dataset.a](t.dataset.v, t);
+    });
+
+    document.addEventListener("input", e => {
+      const el = e.target;
+      if (el.id === "q") {
+        ui.q = el.value;
+        el.closest(".search-wrap")?.classList.toggle("has-q", Boolean(el.value));
+        renderBody();
+        return;
+      }
+      const f = el.dataset && el.dataset.f;
+      if (!f || !el.dataset.sid) return;
+      const d = getD(curPer(), el.dataset.sid);
+      if (f === "k") { d.k = el.value; save(false); return; }
+      let v = null;
+      if (el.value !== "") {
+        v = Number(el.value);
+        if (isNaN(v)) return;
+        v = Math.max(0, Math.min(SKALA_MAKS, v));
+      }
+      if (f === "b") d.b[Number(el.dataset.i)] = v;
+      else if (f === "u") d.u = v;
+      save(false);
+      updateCard(el.closest(".ncard"), el.dataset.sid, f === "b");
+    });
+
+    render();
+    pullFromCloud();
+  </script>
+</body>
+</html>
